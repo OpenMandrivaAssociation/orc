@@ -17,10 +17,10 @@
 Summary:	The Oil Runtime Compiler
 Name:		orc
 Version:	0.4.42
-Release:	1
+Release:	2
 License:	BSD
 Group:		Development/Other
-Url:		https://code.entropywave.com/projects/orc/
+Url:		https://cgit.freedesktop.org/gstreamer/orc
 Source0:	http://gstreamer.freedesktop.org/src/orc/%{name}-%{version}.tar.xz
 BuildRequires:	meson
 
