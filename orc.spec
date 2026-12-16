@@ -16,8 +16,8 @@
 
 Summary:	The Oil Runtime Compiler
 Name:		orc
-Version:	0.4.42
-Release:	2
+Version:	0.4.44
+Release:	1
 License:	BSD
 Group:		Development/Other
 Url:		https://cgit.freedesktop.org/gstreamer/orc
