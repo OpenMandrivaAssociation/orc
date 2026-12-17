@@ -104,11 +104,37 @@ Requires:	%{dev32name} = %{version}-%{release}
 This package includes the development files for %{name}.
 %endif
 
+# %%meson32 looks for the literal string "-flto(=thin)?" and leaves -flto
+# in the 32-bit flags. clang then refuses to compile.
+%define meson32 \
+	%set_build_flags \
+	export LANG="en_US.UTF-8" \
+	export LC_ALL="en_US.UTF-8" \
+	PKG_CONFIG_LIBDIR="%{_prefix}/lib/pkgconfig:%{_datadir}/pkgconfig:$PKG_CONFIG32_LIBDIR" PKG_CONFIG_PATH="%{_prefix}/lib/pkgconfig:%{_datadir}/pkgconfig:$PKG_CONFIG32_PATH" CC=${CC:-%{__cc}} CXX=${CXX:-%{__cxx}} CFLAGS="`echo $CFLAGS |sed -e 's, -m64,,g;s, -mx32,,g;s, -flto,,g'` -m32" CXXFLAGS="`echo $CXXFLAGS |sed -e 's, -m64,,g;s, -mx32,,g;s, -flto,,g'` -m32" LDFLAGS="`echo $LDFLAGS |sed -e 's, -m64,,g;s, -mx32,,g;s, -flto,,g'` -m32" %{shrink:%{__meson} setup \
+		--buildtype=plain \
+		--prefix=%{_prefix} \
+		--libdir=%{_prefix}/lib \
+		--libexecdir=%{_libexecdir} \
+		--bindir=%{_bindir} \
+		--sbindir=%{_sbindir} \
+		--includedir=%{_includedir} \
+		--datadir=%{_datadir} \
+		--mandir=%{_mandir} \
+		--infodir=%{_infodir} \
+		--localedir=%{_datadir}/locale \
+		--sysconfdir=%{_sysconfdir} \
+		--localstatedir=%{_localstatedir} \
+		--sharedstatedir=%{_sharedstatedir} \
+		--wrap-mode=%{__meson_wrap_mode} \
+		--auto-features=%{__meson_auto_features} \
+		%{_vpath_srcdir} %{_vpath_builddir}32 \
+		%{nil}}
+
 %prep
 %autosetup -p1
 
 %if %{with compat32}
-export LDFLAGS="%(echo %{ldflags} |sed -e 's,-m64,,g;s,-mx32,,g') -m32"
+export LDFLAGS="%(echo %{ldflags} |sed -e 's,-m64,,g;s,-mx32,,g;s,-flto,,g') -m32"
 %meson32 -Dhotdoc=disabled
 %endif
 
