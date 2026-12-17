@@ -23,6 +23,13 @@ Group:		Development/Other
 Url:		https://cgit.freedesktop.org/gstreamer/orc
 Source0:	http://gstreamer.freedesktop.org/src/orc/%{name}-%{version}.tar.xz
 BuildRequires:	meson
+%if %{with compat32}
+# clang 23 -m32 links compiler-rt from the i686 cross toolchain.
+BuildRequires:	cross-i686-openmandriva-linux-gnu-clang
+BuildRequires:	cross-i686-openmandriva-linux-gnu-libc
+BuildRequires:	cross-i686-openmandriva-linux-gnu-binutils
+BuildRequires:	cross-i686-openmandriva-linux-gnu-gcc
+%endif
 
 %description
 Orc is a library and set of tools for compiling and executing very
